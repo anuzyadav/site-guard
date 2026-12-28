@@ -1,0 +1,25 @@
+{% extends "guard/base.html" %}
+{% block title %}Grade {{ report.grade }} for {{ report.url }}{% endblock %}
+{% block main %}
+<section class="result {{ report.grade }}">
+  <p class="grade" aria-label="Grade {{ report.grade }}">{{ report.grade }}</p>
+  <div>
+    <h1>{{ report.url }}</h1>
+    <p>{{ report.score }} out of 100. {% if report.problems %}{{ report.problems }} thing{{ report.problems|pluralize }} to improve.{% else %}Nothing to improve here.{% endif %}</p>
+    <p class="small">Checked {{ report.created|date:"j F Y, H:i" }} UTC</p>
+  </div>
+</section>
+<ul class="findings">
+{% for finding in report.findings %}
+  <li class="{{ finding.status }}">
+    <span class="mark">{% if finding.status == "pass" %}Good{% elif finding.status == "warn" %}Improve{% else %}Missing{% endif %}</span>
+    <div>
+      <h2>{{ finding.title }}</h2>
+      <p>{{ finding.detail }}</p>
+      {% if ": " in finding.fix %}<div class="fix"><code>{{ finding.fix }}</code><button type="button" data-copy hidden>Copy</button></div>{% elif finding.fix %}<p>{{ finding.fix }}</p>{% endif %}
+    </div>
+  </li>
+{% endfor %}
+</ul>
+{% include "guard/form.html" %}
+{% endblock %}

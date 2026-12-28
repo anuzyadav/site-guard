@@ -1,0 +1,7 @@
+{% extends "guard/base.html" %}
+{% block main %}
+<h1>How well is your website protected?</h1>
+<p class="lead">Site Guard looks at one page the way a browser does. It shows which protections are missing and the exact line that fixes each one.</p>
+{% include "guard/form.html" %}
+<p class="small">It makes one ordinary visit and follows redirects. It does not attack the site or try passwords.</p>
+{% endblock %}

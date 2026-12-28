@@ -1,0 +1,9 @@
+<form method="post" action="{% url 'home' %}" class="scan">
+  {% csrf_token %}
+  <label for="url">Website address</label>
+  <div>
+    <input id="url" name="url" value="{{ url }}" placeholder="example.com" inputmode="url" autocapitalize="off" spellcheck="false" required{% if error %} aria-invalid="true" aria-describedby="error"{% endif %}>
+    <button>Check website</button>
+  </div>
+  {% if error %}<p id="error" role="alert">{{ error }}</p>{% endif %}
+</form>
