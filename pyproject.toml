@@ -1,0 +1,22 @@
+[project]
+name = "site-guard"
+version = "1.0.0"
+description = "Checks how well a website is protected, and shows how to fix what is missing."
+requires-python = ">=3.12"
+dependencies = ["Django>=5.2,<5.3"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"guard/migrations/*" = ["RUF012"]
+
+[tool.mypy]
+strict = true
+files = ["guard/fetch.py", "guard/checks.py"]
+follow_imports = "silent"
