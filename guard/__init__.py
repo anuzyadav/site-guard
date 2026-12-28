@@ -1,0 +1,1 @@
+"""The Site Guard app."""
